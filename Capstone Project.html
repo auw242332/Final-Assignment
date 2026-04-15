@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Space Messenger </title>
+        <style>
+            body {
+                font-family: 'Courier New', Courier, monospace;
+                background-color: #0b0d17;
+                color: #e0e0e0;
+                text-align: center;
+                margin: 40px auto;
+            }
+            .space-card {
+                background-color: #1a1c2c;
+                padding: 30px;
+                border: 2px solid #4a90e2;
+                border-radius: 15px;
+                display: inline-block;
+                box-shadow: 0px 0px 20px #4a90e2;
+            }
+            input, select {
+                padding: 8px;
+                border-radius: 5px;
+                border: 1px solid #4a90e2;
+                background-color: #0b0d17;
+                color: white;
+                width: 200px;
+            }
+            button {
+                width: 220px;
+                padding: 12px;
+                cursor: pointer;
+                font-size: 16px;
+                background-color: #4a90e2;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                margin-top: 10px;
+            }
+            #result {
+                margin-top: 25px;
+                font-size: 18px;
+            }
+        </style>
+    </head>
+<body>
+    <h1> 🚀 The 'Light-Year' Space Messenger </h1>
+    <div class="space-card">
+        Your Name: <br>
+        <input type="text" id="sender"> <br><br>
+
+        Enter Message: <br>
+        <input type="text" id="msg"><br><br>
+
+        Select Destination: <br>
+        <select id="planet">
+            <option value="moon"> The Moon </option>
+            <option value="venus"> Venus </option>
+            <option value="mars"> Mars </option>
+            <option value="jupiter"> Jupiter </option>
+            <option value="saturn"> Saturn </option>
+            <option value="uranus"> Uranus </option>
+            <option value="neptune"> Neptune </option>
+            
+        </select><br><br>
+
+        <button onclick="transmit()"> Transmit Message </button>
+    </div>
+    
+    <p id="result"></p>
+
+    <script>
+        function transmit() {
+            let sender = document.getElementById("sender").value;
+            let message = document.getElementById("msg").value;
+            let planet = document.getElementById("planet"). value;
+
+            let timeDelay = "";
+            let distance = "";
+
+            if (planet == 'moon') {
+                timeDelay = "1.3 Seconds";
+                distance = "384,400 km";
+            } else if (planet == "venus") {
+                timeDelay = "2.1 Minutes";
+                distance = "38 Million km";
+            } else if (planet == "mars") {
+                timeDelay = "3.0 Minutes";
+                distance = "54.6 Million km";
+            } else if (planet == "jupiter") {
+                timeDelay = "32.7 Minutes";
+                distance = "588 Million km";
+            } else if (planet == "saturn") {
+                timeDelay = "1.1 Hours";
+                distance = "1.2 Billion km";
+            } else if (planet == 'uranus') {
+                timeDelay = "2.4 Hours";
+                distance = "2.6 Billion km";
+            } else if (planet == 'neptune') {
+                timeDelay = "4.0 Hours";
+                distance = "4.3 Billion km";
+            }
+
+            document.getElementById("result").innerHTML = 
+            "📡<b>Transmission Sent!</b><br>" +
+            "Sender: " + sender + "<br>" +
+            "Message: '" + message + "'<br>" +
+            "Planet: " + planet + "(" + distance + ") <br>" +
+            "⏱️ <b>Arrival Time:</b> Message will reach in " + timeDelay;
+        }
+    </script>
+</body>
+</html>
